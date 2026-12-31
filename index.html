@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1420" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="东莞实验中学 3D 校园漫游（非官方校友个人作品，基于公开平面示意图与照片复原的外景骨架）。"
+    />
+    <title>东莞实验中学 · 3D 校园漫游</title>
+    <!-- 首屏静态加载壳：不依赖 JS/CSS 下载即可绘制，避免白屏等待 -->
+    <style>html,body,#app{color:#f3eee2;background:#0b1220;width:100%;height:100%;margin:0}#app{overflow:hidden}#app .boot{background:radial-gradient(circle at 50% 30%,#101f2547,#050a0fc2),linear-gradient(#04090e5c,#04090eb3);justify-content:center;align-items:center;padding:28px;font-family:Inter,PingFang SC,Microsoft YaHei,Noto Sans SC,system-ui,sans-serif;display:flex;position:absolute;inset:0;overflow:auto}#app .boot-panel{background:linear-gradient(150deg,#131c25e6,#080d13eb);border:1px solid #ffffff29;border-radius:28px;width:min(570px,100%);padding:38px 42px 34px;box-shadow:0 30px 80px #00000080,inset 0 1px #ffffff14}#app .boot-eyebrow{color:#e7c56f;letter-spacing:.2em;margin:0 0 14px;font-size:11px;font-weight:700}#app .boot-panel h1{letter-spacing:.03em;color:#fbf5e6;text-shadow:0 3px 22px #00000059;margin:0;font-family:Noto Serif SC,Songti SC,STSong,SimSun,Microsoft YaHei,serif;font-size:clamp(38px,5vw,58px);font-weight:800;line-height:1.12}#app .boot-subtitle{color:#d6cbb4;letter-spacing:.14em;margin:10px 0 22px;font-size:15px}#app .boot-lead{color:#f0ece1db;margin:0 0 20px;font-size:14.5px;line-height:1.85}#app .boot-progress{background:#ffffff1c;border-radius:99px;height:4px;margin:0 0 24px;overflow:hidden}#app .boot-progress span{border-radius:inherit;background:linear-gradient(90deg,#b68b43,#f0d086);width:6%;height:100%;transition:width .25s;display:block}</style>
+    <!-- 关键素材预加载：与 JS 解析并行，缩短首屏下载等待 -->
+    <link rel="preload" href="./hdr/kloofendal_48d_partly_cloudy_puresky_1k.hdr" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="./models/se-gate.glb" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="./models/facades.json" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/grass/diffuse.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/grass/normal.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/grass/rough.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/grass/ao.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/pavers/diffuse.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/pavers/normal.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/pavers/rough.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/pavers/ao.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/asphalt/diffuse.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/asphalt/normal.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/asphalt/rough.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/asphalt/ao.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/planks/diffuse.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/planks/normal.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/planks/rough.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/planks/ao.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/plaster/diffuse.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/plaster/normal.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/plaster/rough.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/plaster/ao.jpg" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/baked/tile.png" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/baked/tile-bump.png" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/baked/stone.png" as="image" crossorigin="anonymous" />
+    <link rel="preload" href="./textures/baked/stone-bump.png" as="image" crossorigin="anonymous" />
+    <script type="module" crossorigin src="./assets/index-B7_bNBsP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bvrn5Uuf.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot" role="status" aria-live="polite">
+        <div class="boot-panel">
+          <p class="boot-eyebrow">DONGGUAN EXPERIMENTAL MIDDLE SCHOOL</p>
+          <h1>东莞实验中学</h1>
+          <p class="boot-subtitle">3D 校园漫游 · 外景 v0</p>
+          <p class="boot-lead">正在布置校园、加载贴图和天空…</p>
+          <div class="boot-progress"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
